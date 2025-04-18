@@ -1,6 +1,6 @@
-# Welcome to the Proxy Lab Wiki!
+# Welcome to the Proxylab Wiki!
 
-Welcome to the **Proxy Lab Wiki**, your comprehensive guide to understanding, deploying, and utilizing the features of Proxy Lab. Whether you're a network professional or an enthusiast, this wiki will help you navigate through the platform's capabilities and ensure you get the most out of it.
+Welcome to the **Proxylab Wiki**, your comprehensive guide to understanding, deploying, and utilizing the features of Proxylab. Whether you're a network professional or an enthusiast, this wiki will help you navigate through the platform's capabilities and ensure you get the most out of it.
 
 ---
 
@@ -9,13 +9,13 @@ Welcome to the **Proxy Lab Wiki**, your comprehensive guide to understanding, de
 This wiki is organized into the following sections:
 
 1. **Deployment Guidance**  
-   Step-by-step instructions for deploying Proxy Lab, including:
+   Step-by-step instructions for deploying Proxylab, including:
    - Local development setup
    - Docker containerization
    - Deployment to Azure Container Instances (ACI)
 
 2. **Web Application Feature Documentation**  
-   Detailed documentation on the features and tools available in Proxy Lab, including:
+   Detailed documentation on the features and tools available in Proxylab, including:
    - HTTPS configuration
    - Proxy testing tools
    - File upload/download capabilities
@@ -24,13 +24,13 @@ This wiki is organized into the following sections:
    Solutions to common issues and frequently asked questions.
 
 4. **Development Contributions**  
-   Guidelines for contributing to the Proxy Lab codebase, including coding standards and pull request workflows.
+   Guidelines for contributing to the Proxylab codebase, including coding standards and pull request workflows.
 
 ---
 
-## Overview of Proxy Lab Features
+## Overview of Proxylab Features
 
-Proxy Lab is a platform designed to test, validate, and troubleshoot Layer 7 proxies. Below is an overview of its key features:
+Proxylab is a platform designed to test, validate, and troubleshoot Layer 7 proxies. Below is an overview of its key features:
 
 ### 1. **HTTPS Configuration**
    - Easily configure HTTPS using a password-protected `.pfx` file or Azure Key Vault integration.
@@ -54,7 +54,7 @@ Proxy Lab is a platform designed to test, validate, and troubleshoot Layer 7 pro
 
 ## Getting Started
 
-To get started, check out the [Deployment Guidance](#deployment-guidance) section for instructions on setting up Proxy Lab in your environment. Once deployed, explore the [Web Application Feature Documentation](#web-application-feature-documentation) to learn how to use the tools and features.
+To get started, check out the [Deployment Guidance](#deployment-guidance) section for instructions on setting up Proxylab in your environment. Once deployed, explore the [Web Application Feature Documentation](#web-application-feature-documentation) to learn how to use the tools and features.
 
 ---
 
