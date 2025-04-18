@@ -1,6 +1,6 @@
 # Welcome to the Proxylab Wiki!
 
-Welcome to the **Proxylab Wiki**, your comprehensive guide to understanding, deploying, and utilizing the features of Proxylab. Whether you're a network professional or an enthusiast, this wiki will help you navigate through the platform's capabilities and ensure you get the most out of it.
+Welcome to the **Proxylab Wiki**, your comprehensive guide to understanding, deploying, and utilizing the features of Proxylab.
 
 ---
 
