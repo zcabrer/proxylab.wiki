@@ -8,7 +8,7 @@ Welcome to the **Proxy Lab Wiki**, your comprehensive guide to understanding, de
 
 This wiki is organized into the following sections:
 
-1. **Tool Documentation**  
+1. [Tool Documentation](https://github.com/zcabrer/proxylab/wiki/Tools)
    Detailed documentation on the features and tools available in Proxy Lab, including:
    - Header injection
    - HTTP POST requests
@@ -17,7 +17,7 @@ This wiki is organized into the following sections:
    - File upload/download capabilities
    - and more..
 
-2. **Admin Center Documentation**  
+2. [Admin Center Documentation](https://github.com/zcabrer/proxylab/wiki/AdminCenter)
    Documentation on the tools features available in the Admin Center such as:
    - HTTPS/TLS certificate configuration
    - Packet capture tool
