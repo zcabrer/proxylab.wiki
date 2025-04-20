@@ -4,11 +4,11 @@ Welcome to the **Proxy Lab Tools Documentation**! This page provides detailed de
 
 ## Table of Contents
 
-- [1. Headers Tool](#1-headers-tool)
-- [2. Post Body Tool](#2-post-body-tool)
-- [3. Query String Tool](#3-query-string-tool)
-- [4. File Upload and Download Tool](#4-file-upload-and-download-tool)
-- [5. Request Timeout Tool](#5-request-timeout-tool)
+- [1. Headers](#1-headers-tool)
+- [2. Post Body](#2-post-body-tool)
+- [3. Query String](#3-query-string-tool)
+- [4. File Upload and Download](#4-file-upload-and-download-tool)
+- [5. Request Timeout](#5-request-timeout-tool)
 - [6. HTTP Status Code Generator](#6-http-status-code-generator)
 ---
 
