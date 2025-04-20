@@ -42,7 +42,7 @@ This wiki is organized into the following sections:
 
 ## Getting Started
 
-To get started, check out the [Deployment Guidance](#deployment-guidance) section for instructions on setting up Proxy Lab in your environment. Once deployed, explore the [Tool Documentation](#tool-documentation) to learn how to use the tools and features.
+To get started, check out the [Deployment Guides](https://github.com/zcabrer/proxylab/wiki/Deployment-Guides) section for instructions on setting up Proxy Lab in your environment. Once deployed, explore the [Tool Documentation](https://github.com/zcabrer/proxylab/wiki/Tools) to learn how to use the tools and features.
 
 ---
 
