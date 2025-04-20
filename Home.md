@@ -26,6 +26,7 @@ This wiki is organized into the following sections:
    - Live request log streaming
 
 3. [Deployment Guides](https://github.com/zcabrer/proxylab/wiki/Deployment-Guides)
+
    Step-by-step instructions for deploying Proxy Lab, including:
    - Local docker deployment
    - Azure Container Instances (ACI)
