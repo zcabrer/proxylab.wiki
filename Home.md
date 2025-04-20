@@ -9,6 +9,7 @@ Welcome to the **Proxy Lab Wiki**, your comprehensive guide to understanding, de
 This wiki is organized into the following sections:
 
 1. [Tool Documentation](https://github.com/zcabrer/proxylab/wiki/Tools)
+
    Detailed documentation on the features and tools available in Proxy Lab, including:
    - Header injection
    - HTTP POST requests
@@ -17,13 +18,14 @@ This wiki is organized into the following sections:
    - File upload/download capabilities
    - and more..
 
-2. [Admin Center Documentation](https://github.com/zcabrer/proxylab/wiki/AdminCenter)
+2. [Admin Center Documentation](https://github.com/zcabrer/proxylab/wiki/Admin-Center)
+
    Documentation on the tools features available in the Admin Center such as:
    - HTTPS/TLS certificate configuration
    - Packet capture tool
    - Live request log streaming
 
-3. **Deployment Guidance**  
+3. [Deployment Guides](https://github.com/zcabrer/proxylab/wiki/Deployment-Guides)
    Step-by-step instructions for deploying Proxy Lab, including:
    - Local docker deployment
    - Azure Container Instances (ACI)
