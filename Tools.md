@@ -2,6 +2,14 @@
 
 Welcome to the **Proxy Lab Tools Documentation**! This page provides detailed descriptions of all the tools available in Proxy Lab, along with instructions on how to use them. Each tool is designed to help you test and debug various aspects of web applications and proxies.
 
+## Table of Contents
+
+- [1. Headers Tool](#1-headers-tool)
+- [2. Post Body Tool](#2-post-body-tool)
+- [3. Query String Tool](#3-query-string-tool)
+- [4. File Upload and Download Tool](#4-file-upload-and-download-tool)
+- [5. Request Timeout Tool](#5-request-timeout-tool)
+- [6. HTTP Status Code Generator](#6-http-status-code-generator)
 ---
 
 ## 1. Headers Tool
