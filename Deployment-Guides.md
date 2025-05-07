@@ -6,13 +6,56 @@ This page provides step-by-step instructions for deploying Proxy Lab to various 
 
 ## Deployment Options
 
-1. [Azure Container Instance (ACI)](#azure-container-instance-aci)
-2. [Azure Container Apps (ACA)](#azure-container-apps-aca)
+1. [Azure Linux VM](#azure-linux-vm)
+2. [Azure Container Instance (ACI)](#azure-container-instance-aci)
 3. [Azure App Service](#azure-app-service)
 4. [Azure Kubernetes Service (AKS)](#azure-kubernetes-service-aks)
 5. [Local Docker Deployment](#local-docker-deployment)
 
 ---
+
+## Azure Linux VM
+
+### Overview
+
+Azure Linux VM deployment involves provisioning an Azure Ubuntu Virtual Machine and using a Custom Script Extension to automate the installation of Docker. Once Docker is installed, the application container image is pulled from the Azure Container Registry and deployed on the VM. This method provides full control over the underlying infrastructure, making it suitable for custom configurations and advanced use cases.
+
+### Notes
+
+- The VM requires outbound internet access to pull the container image
+- Bring your own virtual network or use the deployment template to create a new virtual network
+- Http/Https application ports are limited to higher ports > 1000
+
+### Deployment Methods
+
+#### 1. Deploy Using the "Deploy to Azure" Button
+
+1. Click the **Deploy to Azure** button below to open the Azure portal with the ARM template preloaded:  
+    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fyour-repo%2Fproxylab%2Fmain%2Fazuretemplates%2FAzureVM.json)
+
+2. Fill in the required parameters.
+
+ Parameter                   | Description                                                                                         | Example / Default                | Required |
+|-----------------------------|-----------------------------------------------------------------------------------------------------|----------------------------------|----------|
+| `virtualMachineName`        | Name of the Azure Virtual Machine.                                                                  | `vm-linux-test-1`                | Yes      |
+| `httpPort`                  | Port for HTTP traffic to the application.                                                           | `8080`                           | No       |
+| `httpsPort`                 | Port for HTTPS traffic to the application.                                                          | `8443`                           | No       |
+| `location`                  | Azure region for all resources.                                                                     | `resourceGroup().location`       | No       |
+| `vmSize`                    | Size of the virtual machine.                                                                        | `Standard_B8ls_v2`               | No       |
+| `useExistingVNet`           | Deploy VM to an existing VNet? If false, a new VNet and subnet will be created.                     | `true`                           | Yes      |
+| `virtualNetworkName`        | Name of the existing virtual network (required if `useExistingVNet` is true).                       | `vnet-proxylab`                  | Cond.    |
+| `subnetName`                | Name of the existing subnet (required if `useExistingVNet` is true).                                | `snet-application`               | Cond.    |
+| `newVirtualNetworkName`     | Name of the new virtual network (used if `useExistingVNet` is false).                               | `vnet-proxylab`                  | No       |
+| `newSubnetName`             | Name of the new subnet (used if `useExistingVNet` is false).                                        | `snet-application`               | No       |
+| `newVnetAddressPrefix`      | Address prefix for the new virtual network (used if `useExistingVNet` is false).                    | `10.0.0.0/16`                    | No       |
+| `newSubnetPrefix`           | Address prefix for the new subnet (used if `useExistingVNet` is false).                             | `10.0.1.0/24`                    | No       |
+| `appVersion`                | Version of Proxy Lab to deploy.                                                                     | `v0.0.2-test`                    | No       |
+| `adminUsername`             | Username for server admin account and to access the application admin tools.                        | *(user-provided)*                | Yes      |
+| `adminPassword`             | Password for server admin account and to access the application admin tools. (Secure parameter)      | *(user-provided, secure)*        | Yes      |
+
+3. Click **Review + Create** and then **Create** to deploy the container.
+
+4. If you have an NSG on the VM subnet, be sure to allow inbound traffic to the defined http/https ports
 
 ## Azure Container Instance (ACI)
 
