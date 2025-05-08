@@ -30,7 +30,7 @@ Azure Linux VM deployment involves provisioning an Azure Ubuntu Virtual Machine 
 #### 1. Deploy Using the "Deploy to Azure" Button
 
 1. Click the **Deploy to Azure** button below to open the Azure portal with the ARM template preloaded:  
-    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fyour-repo%2Fproxylab%2Fmain%2Fazuretemplates%2FAzureVM.json)
+    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fzcabrer%2Fproxylab%2Frefs%2Fheads%2Fmain%2Fazuretemplates%2FAzureVm.json)
 
 2. Fill in the required parameters.
 
@@ -98,7 +98,7 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
 #### 1. Deploy Using the "Deploy to Azure" Button
 
 1. Click the **Deploy to Azure** button below to open the Azure portal with the ARM template preloaded:  
-    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fyour-repo%2Fproxylab%2Fmain%2Fazuretemplates%2FAzureContainerInstance.json)
+    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fzcabrer%2Fproxylab%2Frefs%2Fheads%2Fmain%2Fazuretemplates%2FAzureContainerInstance.json)
 
 
 2. Fill in the required parameters:
@@ -159,7 +159,7 @@ Azure App Service for containers allows you to deploy and manage containerized a
 #### 1. Deploy Using the "Deploy to Azure" Button
 
 1. Click the **Deploy to Azure** button below to open the Azure portal with the ARM template preloaded:  
-    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fyour-repo%2Fproxylab%2Fmain%2Fazuretemplates%2FAzureWebapp.json)
+    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fzcabrer%2Fproxylab%2Frefs%2Fheads%2Fmain%2Fazuretemplates%2FAzureWebapp.json)
 
 2. Filled in the parameters:
 
