@@ -26,6 +26,11 @@ Azure Linux VM deployment involves provisioning an Azure Ubuntu Virtual Machine 
 - Bring your own virtual network or use the deployment template to create a new virtual network
 - Http/Https application ports are limited to higher ports > 1000
 
+> **Notes**
+> - The VM requires outbound internet access to pull the container image
+> - Bring your own virtual network or use the deployment template to create a new virtual network
+> - Http/Https application ports are limited to higher ports > 1000
+
 ### Deployment Methods
 
 #### 1. Deploy Using the "Deploy to Azure" Button
@@ -73,8 +78,6 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
 > **Note**  
 > Key Vault is the only method to enable HTTPS/TLS with ACI. The HTTPS certificate upload tool in Admin Center is not supported for ACI.
 
----
-
 ### Deployment Methods
 
 #### 1. Deploy Using the "Deploy to Azure" Button
@@ -97,8 +100,6 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
     - **Key Vault Name** and **Certificate Name**: Provide the Key Vault name and the certificate name if using Key Vault.
 
 3. Click **Review + Create** and then **Create** to deploy the container.
-
----
 
 #### 2. Deploy Using the ARM Template
 
@@ -124,13 +125,18 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
 
 ---
 
+## Azure App Service
+
+### Overview
+
+
+---
+
 ## Local Docker Deployment
 
 ### Overview
 
 Deploying Proxy Lab locally using Docker is a straightforward process. You can either pull the latest Docker image from the Azure Container Registry or build the image yourself using the project code. This section provides detailed steps for both methods, along with an explanation of the `.env` file used for configuration.
-
----
 
 ### Option 1: Pull the Latest Docker Image
 
@@ -155,8 +161,6 @@ Deploying Proxy Lab locally using Docker is a straightforward process. You can e
 
     This maps the container's HTTP and HTTPS ports to your local machine.
 
----
-
 ### Option 2: Build the Docker Image Locally
 
 1. **Clone the Repository**  
@@ -174,8 +178,6 @@ Deploying Proxy Lab locally using Docker is a straightforward process. You can e
     docker build -t proxylab:local .
     docker run --env-file .env -p 8080:8080 -p 8443:8443 proxylab:local
     ```
-
----
 
 ### Configuration: The `.env` File
 
