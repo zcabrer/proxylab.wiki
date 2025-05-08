@@ -153,6 +153,7 @@ Azure App Service for containers allows you to deploy and manage containerized a
 > - An App Service Plan is required to host the App Service. You can use an existing plan or create a new one during deployment.
 > - HTTPS is supported via custom domains and Azure-managed certificates which are configurable in the App Service resource post-deployment.
 > - The HTTPS certificate upload tool in Admin Center is not supported.
+> - It can take up to 10 minutes for the container to come online after app service deployment completes. Check the container status in the Portal at App Service -> Deployment -> Deployment Center -> Containers. 
 
 ### Deployment Methods
 
