@@ -92,7 +92,7 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
 - Log Analytics Workspace (if enabling logging).
 
 > **Note**  
-> Key Vault is the only method to enable HTTPS/TLS with ACI. The HTTPS certificate upload tool in Admin Center is not supported for ACI.
+> The HTTPS certificate upload tool in Admin Center is not supported for ACI. Key Vault is the only method to enable HTTPS/TLS with ACI. [See here for configuration steps](https://github.com/zcabrer/proxylab/wiki/Admin-Center#https-configuration-in-azure-container-instance).
 
 ### Deployment Methods
 
