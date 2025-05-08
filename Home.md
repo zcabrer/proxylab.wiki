@@ -8,8 +8,7 @@ Welcome to the **Proxy Lab Wiki**, your comprehensive guide to understanding, de
 
 This wiki is organized into the following sections:
 
-1. [Tool Documentation](https://github.com/zcabrer/proxylab/wiki/Tools)
-
+1. **Tool Documentation**  
    Detailed documentation on the features and tools available in Proxy Lab, including:
    - Header injection
    - HTTP POST requests
@@ -18,22 +17,18 @@ This wiki is organized into the following sections:
    - File upload/download capabilities
    - and more..
 
-2. [Admin Center Documentation](https://github.com/zcabrer/proxylab/wiki/Admin-Center)
-
+2. **Admin Center Documentation**  
    Documentation on the tools features available in the Admin Center such as:
    - HTTPS/TLS certificate configuration
    - Packet capture tool
    - Live request log streaming
 
-3. [Deployment Guides](https://github.com/zcabrer/proxylab/wiki/Deployment-Guides)
-
+3. **Deployment Guidance**  
    Step-by-step instructions for deploying Proxy Lab, including:
-   - Local docker deployment
+   - Azure Linux VM
    - Azure Container Instances (ACI)
-   - Azure Container Apps (ACA)
-   - Azure App Service
    - Azure App Service (Web App for Containers)
-   - Azure Kubernetes Service (AKS)
+   - Local docker deployment
 
 4. **Development Contributions**  
    Guidelines for contributing to the Proxy Lab codebase, including coding standards and pull request workflows.
@@ -42,7 +37,7 @@ This wiki is organized into the following sections:
 
 ## Getting Started
 
-To get started, check out the [Deployment Guides](https://github.com/zcabrer/proxylab/wiki/Deployment-Guides) section for instructions on setting up Proxy Lab in your environment. Once deployed, explore the [Tool Documentation](https://github.com/zcabrer/proxylab/wiki/Tools) to learn how to use the tools and features.
+To get started, check out the [Deployment Guidance](#deployment-guidance) section for instructions on setting up Proxy Lab in your environment. Once deployed, explore the [Tool Documentation](#tool-documentation) to learn how to use the tools and features.
 
 ---
 
