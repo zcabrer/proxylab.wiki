@@ -9,7 +9,6 @@ This page provides step-by-step instructions for deploying Proxy Lab to various 
 1. [Azure Linux VM](#azure-linux-vm)
 2. [Azure Container Instance (ACI)](#azure-container-instance-aci)
 3. [Azure App Service](#azure-app-service)
-4. [Azure Kubernetes Service (AKS)](#azure-kubernetes-service-aks)
 5. [Local Docker Deployment](#local-docker-deployment)
 
 ---
