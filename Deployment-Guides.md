@@ -20,16 +20,11 @@ This page provides step-by-step instructions for deploying Proxy Lab to various 
 
 Azure Linux VM deployment involves provisioning an Azure Ubuntu Virtual Machine and using a Custom Script Extension to automate the installation of Docker. Once Docker is installed, the application container image is pulled from the Azure Container Registry and deployed on the VM. This method provides full control over the underlying infrastructure, making it suitable for custom configurations and advanced use cases.
 
-### Notes
-
-- The VM requires outbound internet access to pull the container image
-- Bring your own virtual network or use the deployment template to create a new virtual network
-- Http/Https application ports are limited to higher ports > 1000
-
 > **Notes**
 > - The VM requires outbound internet access to pull the container image
 > - Bring your own virtual network or use the deployment template to create a new virtual network
 > - Http/Https application ports are limited to higher ports > 1000
+> - To configure HTTPS, use the certificate upload tool in Admin Center after deployment
 
 ### Deployment Methods
 
@@ -40,27 +35,48 @@ Azure Linux VM deployment involves provisioning an Azure Ubuntu Virtual Machine 
 
 2. Fill in the required parameters.
 
- Parameter                   | Description                                                                                         | Example / Default                | Required |
+| Parameter                   | Description                                                                                         | Example / Default                | Required |
 |-----------------------------|-----------------------------------------------------------------------------------------------------|----------------------------------|----------|
-| `virtualMachineName`        | Name of the Azure Virtual Machine.                                                                  | `vm-linux-test-1`                | Yes      |
+| `virtualMachineName`        | Name of the Azure Virtual Machine.                                                                  | `vm-application`                 | Yes      |
 | `httpPort`                  | Port for HTTP traffic to the application.                                                           | `8080`                           | No       |
 | `httpsPort`                 | Port for HTTPS traffic to the application.                                                          | `8443`                           | No       |
 | `location`                  | Azure region for all resources.                                                                     | `resourceGroup().location`       | No       |
 | `vmSize`                    | Size of the virtual machine.                                                                        | `Standard_B8ls_v2`               | No       |
 | `useExistingVNet`           | Deploy VM to an existing VNet? If false, a new VNet and subnet will be created.                     | `true`                           | Yes      |
-| `virtualNetworkName`        | Name of the existing virtual network (required if `useExistingVNet` is true).                       | `vnet-proxylab`                  | Cond.    |
-| `subnetName`                | Name of the existing subnet (required if `useExistingVNet` is true).                                | `snet-application`               | Cond.    |
-| `newVirtualNetworkName`     | Name of the new virtual network (used if `useExistingVNet` is false).                               | `vnet-proxylab`                  | No       |
-| `newSubnetName`             | Name of the new subnet (used if `useExistingVNet` is false).                                        | `snet-application`               | No       |
-| `newVnetAddressPrefix`      | Address prefix for the new virtual network (used if `useExistingVNet` is false).                    | `10.0.0.0/16`                    | No       |
-| `newSubnetPrefix`           | Address prefix for the new subnet (used if `useExistingVNet` is false).                             | `10.0.1.0/24`                    | No       |
-| `appVersion`                | Version of Proxy Lab to deploy.                                                                     | `v0.0.2-test`                    | No       |
+| `virtualNetworkName`        | Name of the virtual network (used for both existing and new VNet).                                  | `vnet1`                          | Yes      |
+| `subnetName`                | Name of the subnet (used for both existing and new subnet).                                         | `snet-application`               | Yes      |
+| `newVnetAddressPrefix`      | Address prefix for the new virtual network (required if `useExistingVNet` is false).                | `10.0.0.0/16`                    | No       |
+| `newSubnetPrefix`           | Address prefix for the new subnet (required if `useExistingVNet` is false).                         | `10.0.1.0/24`                    | No       |
 | `adminUsername`             | Username for server admin account and to access the application admin tools.                        | *(user-provided)*                | Yes      |
-| `adminPassword`             | Password for server admin account and to access the application admin tools. (Secure parameter)      | *(user-provided, secure)*        | Yes      |
+| `adminPassword`             | Password for server admin account and to access the application admin tools. (Secure parameter)     | *(user-provided, secure)*        | Yes      |
 
 3. Click **Review + Create** and then **Create** to deploy the container.
 
 4. If you have an NSG on the VM subnet, be sure to allow inbound traffic to the defined http/https ports
+
+#### 2. Deploy Using the ARM Template
+
+1. Download the `AzureVm.json` ARM template from the repository.
+2. Run the following Azure CLI command to deploy the template (Azure CLI is required):
+
+    ```bash
+    az deployment group create \
+    --resource-group <your-resource-group> \
+    --template-file AzureVm.json \
+    --parameters virtualMachineName=<vm-name> \
+                httpPort=<http-port> \
+                httpsPort=<https-port> \
+                location=<region> \
+                vmSize=<vm-size> \
+                useExistingVNet=<true|false> \
+                virtualNetworkName=<vnet-name> \
+                subnetName=<subnet-name> \
+                newVnetAddressPrefix=<new-vnet-address-prefix> \
+                newSubnetPrefix=<new-subnet-prefix> \
+                adminUsername=<admin-username> \
+                adminPassword=<admin-password>
+    ```
+---
 
 ## Azure Container Instance (ACI)
 
@@ -85,27 +101,30 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
 1. Click the **Deploy to Azure** button below to open the Azure portal with the ARM template preloaded:  
     [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fyour-repo%2Fproxylab%2Fmain%2Fazuretemplates%2FAzureContainerInstance.json)
 
+
 2. Fill in the required parameters:
-    - **Container Name**: A unique name for your container instance.
-    - **Location**: The Azure region where the container will be deployed.
-    - **Username** and **Password**: Credentials for accessing the Admin Center.
-    - **Enable Logging**: Set to `true` to enable logging.
-    - **Log Analytics Workspace ID** and **Key**: If logging is enabled, you need to provide the Workspace ID and Key.  
-      To find these values:
-      1. Navigate to your Log Analytics Workspace in the Azure portal.
-      2. In the left-hand menu, select **Agents management** under the **Settings** section.
-      3. Copy the **Workspace ID** and **Primary Key** (or **Secondary Key**) from the **Windows Servers** section.
-      4. Use these values in the deployment parameters.
-    - **Use Key Vault**: Set to `true` if you want to integrate with Azure Key Vault.
-    - **Key Vault Name** and **Certificate Name**: Provide the Key Vault name and the certificate name if using Key Vault.
+
+| Parameter                    | Description                                                                                                         | Example / Default         | Required  |
+|------------------------------|---------------------------------------------------------------------------------------------------------------------|--------------------------|-----------|
+| `containerName`              | Name of the container instance. Must be unique within the resource group.                                           | `continerName`           | Yes       |
+| `location`                   | Azure region where the container instance will be deployed (e.g., `eastus`, `westus`).                              | `resourceGroup().location`| No       |
+| `httpPort`                   | Port for HTTP traffic.                                                                                              | `80`                     | No        |
+| `httpsPort`                  | Port for HTTPS traffic.                                                                                             | `443`                    | No        |
+| `username`                   | Username for the application admin tools.                                                                           | *(user-provided)*        | Yes       |
+| `password`                   | Secure password for the application admin tools. (Secure parameter)                                                 | *(user-provided, secure)*| Yes       |
+| `enableLogging`              | Enable or disable logging to Log Analytics. Set to `true` to enable logging.                                        | `false`                  | No        |
+| `logAnalyticsWorkspaceId`    | Log Analytics Workspace ID. Required if `enableLogging` is `true`.                                                  | *(user-provided)*        | Cond.     |
+| `logAnalyticsWorkspaceKey`   | Log Analytics Workspace Key. Required if `enableLogging` is `true`. (Secure parameter)                              | *(user-provided, secure)*| Cond.     |
+| `useKeyVault`                | Enable or disable pulling certificates from Azure Key Vault.                                                        | `false`                  | No        |
+| `keyVaultName`               | Azure Key Vault name. Required if `useKeyVault` is `true`.                                                          | *(user-provided)*        | Cond.     |
+| `keyVaultCertificateName`    | Azure Key Vault certificate name. Required if `useKeyVault` is `true`.                                              | *(user-provided)*        | Cond.     |
 
 3. Click **Review + Create** and then **Create** to deploy the container.
 
 #### 2. Deploy Using the ARM Template
 
 1. Download the `AzureContainerInstance.json` ARM template from the repository.
-2. Open the Azure CLI or Azure Cloud Shell.
-3. Run the following command to deploy the template:
+2. Run the following Azure CLI command to deploy the template (Azure CLI is required):
 
     ```bash
     az deployment group create \
@@ -129,6 +148,51 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
 
 ### Overview
 
+Azure App Service for containers allows you to deploy and manage containerized applications on a fully managed platform. This deployment method pulls the latest application container image from Azure Container Registry and runs it on an App Service. It supports scaling, custom domains, and SSL certificates, making it ideal for production-grade web applications.
+
+> **Notes**  
+> - An App Service Plan is required to host the App Service. You can use an existing plan or create a new one during deployment.
+> - HTTPS is supported via custom domains and Azure-managed certificates which are configurable in the App Service resource post-deployment.
+> - The HTTPS certificate upload tool in Admin Center is not supported.
+
+### Deployment Methods
+
+#### 1. Deploy Using the "Deploy to Azure" Button
+
+1. Click the **Deploy to Azure** button below to open the Azure portal with the ARM template preloaded:  
+    [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fyour-repo%2Fproxylab%2Fmain%2Fazuretemplates%2FAzureWebapp.json)
+
+2. Filled in the parameters:
+
+| Parameter                    | Description                                                                                           | Example / Default        | Required  |
+|------------------------------|-------------------------------------------------------------------------------------------------------|-------------------------|-----------|
+| `name`                       | The name of the web application.                                                                      | `proxylab-webapp-01`    | Yes       |
+| `location`                   | The location/region where the resources will be deployed.                                             | `resourceGroup().location`| No       |
+| `useExistingAppServicePlan`  | Indicates whether to use an existing App Service Plan.                                                | `true`                  | No        |
+| `appServicePlanName`         | The name of the App Service Plan to use or create.                                                    | `proxylab-asp`          | Yes       |
+| `appServicePlanResourceGroup`| The resource group of the existing App Service Plan, if applicable.                                   | `proxylab-rg`           | Yes (if using existing) |
+| `adminUsername`              | Username for server admin account and also to access the application admin tools.                     | *(user-provided)*       | Yes       |
+| `adminPassword`              | Password for server admin account and also to access the application admin tools. (Secure parameter)  | *(user-provided, secure)*| Yes      |
+
+3. Click **Review + Create** and then **Create** to deploy the webapp.
+
+#### 2. Deploy Using the ARM Template
+
+1. Download the `AzureWebapp.json` ARM template from the repository.
+2. Run the following Azure CLI command to deploy the template (Azure CLI is required):
+
+    ```bash
+    az deployment group create \
+    --resource-group <your-resource-group> \
+    --template-file AzureWebapp.json \
+    --parameters name=<webapp-name> \
+                location=<region> \
+                useExistingAppServicePlan=<true|false> \
+                appServicePlanName=<app-service-plan-name> \
+                appServicePlanResourceGroup=<app-service-plan-rg> \
+                adminUsername=<admin-username> \
+                adminPassword=<admin-password>
+    ```
 
 ---
 
@@ -140,23 +204,20 @@ Deploying Proxy Lab locally using Docker is a straightforward process. You can e
 
 ### Option 1: Pull the Latest Docker Image
 
-1. **Check the Latest Version**  
-    Visit the [Releases](https://github.com/your-repo/proxylab/releases) section in the GitHub repository to find the most current version of Proxy Lab. For example, the latest version might be `v1.0.0`.
 
-2. **Pull the Docker Image**  
+1. **Pull the Docker Image**  
     Use the following command to pull the latest image from the Azure Container Registry:
 
     ```bash
-    docker pull proxylab.azurecr.io/proxylab:<version>
+    docker pull proxylab.azurecr.io/proxylab:latest
     ```
 
-    Replace `<version>` with the latest version (e.g., `v1.0.0`).
 
-3. **Run the Container**  
+2. **Run the Container**  
     Use the following command to run the container:
 
     ```bash
-    docker run --env-file .env -p 8080:8080 -p 8443:8443 proxylab.azurecr.io/proxylab:<version>
+    docker run --env-file .env -p 8080:8080 -p 8443:8443 proxylab.azurecr.io/proxylab:latest
     ```
 
     This maps the container's HTTP and HTTPS ports to your local machine.
