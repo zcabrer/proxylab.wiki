@@ -164,7 +164,7 @@ This section will guide you through preparing your AKS environment and applying 
 - AKS Secret if exposing HTTPS on the proxylab pod
 
 > **Note**  
-> The HTTPS certificate upload tool in Admin Center is not supported for AKS. For HTTPS in AKS, leverage AKS Secrets and a volume mount on the proxylab pod [See here for configuration steps](https://github.com/zcabrer/proxylab/wiki/Admin-Center#https-configuration-in-azure-kubernetes-service).
+> The HTTPS certificate upload tool in Admin Center is not supported for AKS. For HTTPS in AKS, leverage AKS Secrets and a volume mount on the proxylab pod.
 
 ### Deployment Steps
 
