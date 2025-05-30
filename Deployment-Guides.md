@@ -8,7 +8,8 @@ This page provides step-by-step instructions for deploying Proxy Lab to various 
 
 1. [Azure Linux VM](#azure-linux-vm)
 2. [Azure Container Instance (ACI)](#azure-container-instance-aci)
-3. [Azure App Service](#azure-app-service)
+3. [Azure Kubernetes Service (AKS)](#azure-kubernetes-service-aks)
+4. [Azure App Service](#azure-app-service)
 5. [Local Docker Deployment](#local-docker-deployment)
 
 ---
@@ -140,6 +141,72 @@ Azure Container Instance (ACI) is a quick and easy way to deploy containerized a
                       keyVaultName=<keyvault-name> \
                       keyVaultCertificateName=<certificate-name>
     ```
+
+---
+
+
+## Azure Kubernetes Service (AKS)
+
+### Overview
+
+Azure Kubernetes Service (AKS) provides a managed Kubernetes environment for deploying and managing containerized applications at scale. Unlike other deployment options, AKS offers a high degree of flexibility and supports a wide variety of deployment strategies, networking configurations, and integrations with other Azure services.
+
+Because of the many ways AKS clusters can be configured, we do not provide a "Deploy to Azure" button for this option. Instead, you can use the provided sample Kubernetes YAML manifests to deploy Proxy Lab to your AKS cluster. These samples can be customized to fit your cluster's requirements, including networking, storage, and security settings.
+
+This section will guide you through preparing your AKS environment and applying the sample YAML files to deploy Proxy Lab.
+
+### Prerequisites
+
+- An active Azure subscription.
+- Azure CLI installed locally (optional for manual deployment).
+- Log Analytics Workspace (if enabling logging).
+- AKS Cluster.
+- AKS Secret if exposing HTTPS on the proxylab pod
+
+> **Note**  
+> The HTTPS certificate upload tool in Admin Center is not supported for AKS. For HTTPS in AKS, leverage AKS Secrets and a volume mount on the proxylab pod [See here for configuration steps](https://github.com/zcabrer/proxylab/wiki/Admin-Center#https-configuration-in-azure-kubernetes-service).
+
+### Deployment Steps
+
+1. **Prepare AKS Cluster**  
+   Ensure that your AKS cluster is up and running. Take note of the resource group and cluster name.
+
+2. **Download Sample Manifests**  
+   Download the sample Kubernetes YAML manifests from the Proxy Lab repository. These manifests include deployment and service configurations. There are two manifest options, one for http only and one for https. The https manifest will deploy an AKS proxylab pod that listens on two ports, one for http and one for https. The https manifest requires an AKS Secret which is accessible to the Pod via a volume mount. 
+
+3. **(Optional) Create the AKS Secret for https**
+   Follow these steps to create an AKS Secret from a .pfx file to secure the proxylab POD with the https manifest. This leverages the openssl tool.
+
+   1. **Extract the Certificate**
+      ```openssl pkcs12 -in yourfile.pfx -clcerts -nokeys -out cert.crt```
+
+   2. **Extract the Key**
+      ```openssl pkcs12 -in yourfile.pfx -nocerts -nodes -out key.key```
+
+   3. **Create the TLS Secret** (edit the namespace and secretname if needed)
+      ```kubectl create secret tls proxylabsecret -n proxylab --cert=cert.crt --key=key.key```
+
+   4. Be sure to update the secretName in manifest-https.yaml with the name given to the secret.
+
+3. **Customize Manifests**  
+   Edit the YAML manifests to customize them for your environment. Update values for tag, service ports, secretName, and any other necessary configurations.
+
+
+4. **Deploy to AKS**  
+   Use the following kubectl command to deploy the application to your AKS cluster:
+
+    ```bash
+    kubectl apply -f <path-to-your-manifests>/
+    ```
+
+5. **Monitor Deployment**  
+   Monitor the deployment status using the Azure portal or kubectl commands. Ensure all pods are running and services are correctly configured.
+
+6. **Access the Application**  
+   Once the deployment is successful, access the application using the configured domain name or IP address.
+
+> **Important**  
+> - Ensure that your AKS cluster has access to the Azure Container Registry where the Proxy Lab image is stored.
 
 ---
 
